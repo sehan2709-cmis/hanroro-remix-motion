@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>중3 예고 릴스 손동작 사운드</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <header class="header">
+        <p class="eyebrow">@_sehans_lab</p>
+        <h1>예고 준비하는 중3 따라잡기</h1>
+        <p class="description">
+          카메라 화면을 8구역으로 나누고, 각 구역에서 손을 폈을 때 소리가 재생된다.
+          top1은 연속 반복되고, 학습된 특정 손동작을 하면 배경음악이 켜지고 한 번 더 하면 꺼진다.
+        </p>
+      </header>
+
+      <div class="status-row">
+        <div id="audio-status" class="status">화면을 한 번 클릭해주세요!</div>
+        <button id="reset-btn" type="button">Reset</button>
+      </div>
+
+      <div class="video-container">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas"></canvas>
+
+        <div class="labels">
+          <span>top1</span>
+          <span>top2</span>
+          <span>top3</span>
+          <span>top4</span>
+          <span>bottom1</span>
+          <span>bottom2</span>
+          <span>bottom3</span>
+          <span>bottom4</span>
+        </div>
+      </div>
+
+      <p class="asset-guide">
+        효과음은 <code>assets/top-1.mp3</code>부터 <code>assets/bottom-4.mp3</code>까지 넣으면 된다.
+        배경음악은 <code>assets/background-music.mp3</code>로 넣으면 된다.
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic/holistic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
